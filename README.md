@@ -105,7 +105,9 @@ These cancers are diagnosed mostly in infants and toddlers.
 - Acute Lymphoblastic Leukemia (ALL)
 
 B-ALL timing depends on the molecular subtype. Hyperdiploid and
-ETV6::RUNX1 B-ALL center near age 4, and KMT2A-rearranged B-ALL is
+ETV6::RUNX1 B-ALL center on early childhood, with a median diagnosis
+age of 4.0 and the largest share of diagnoses between ages 3 and 6
+(42.5% and 53.9%). KMT2A-rearranged B-ALL is
 mostly an infant leukemia (median 0.6). DUX4-rearranged B-ALL is the
 exception, with a median diagnosis age of 13.2.
 
