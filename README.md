@@ -6,12 +6,13 @@ Exploratory data analysis of pediatric cancer diagnosis patterns using data from
 
 ## Headline finding
 
-Among 3,970 PeCan patients with a recorded age at diagnosis, embryonal
-tumors cluster sharply in early childhood: 91.9% of retinoblastoma,
-79.3% of neuroblastoma, and 72.2% of Wilms tumor cases were diagnosed
-by age 4. Osteosarcoma stands apart, with a median diagnosis age of
-13.1, consistent with the adolescent growth spurt. These are
-distributions within a research cohort, not population incidence.
+Across 4,606 PeCan tumor samples with a recorded age at diagnosis,
+embryonal tumors cluster sharply in early childhood: 91.0% of
+retinoblastoma, 77.5% of neuroblastoma, and 68.6% of Wilms tumor
+samples were diagnosed at ages 0 to 4. Osteosarcoma runs the other
+way, with 73.7% of samples diagnosed at ages 10 to 19, consistent with
+the adolescent growth spurt. These are distributions within a research
+cohort, not population incidence.
 
 ---
 
@@ -105,7 +106,7 @@ These cancers are diagnosed mostly in infants and toddlers.
 
 B-ALL timing depends on the molecular subtype. Hyperdiploid and
 ETV6::RUNX1 B-ALL center near age 4, and KMT2A-rearranged B-ALL is
-mostly an infant leukemia (median 0.7). DUX4-rearranged B-ALL is the
+mostly an infant leukemia (median 0.6). DUX4-rearranged B-ALL is the
 exception, with a median diagnosis age of 13.2.
 
 ### Childhood Brain Tumors
@@ -201,9 +202,9 @@ The visualizations were created using:
 - **Missing ages.** The export holds 11,648 samples from 9,871 patients,
   but only 3,970 patients have a recorded age at diagnosis. Patients
   without an age are excluded.
-- **Samples vs patients.** The headline numbers count each patient once.
-  The notebook heatmaps count samples, so a patient with several samples
-  is counted more than once and the heatmap percentages differ slightly.
+- **Samples vs patients.** All counts and percentages are per tumor
+  sample, matching the heatmaps. Some patients have more than one sample,
+  so a patient-level count would differ slightly.
 - **Age 0 cases.** The notebook bins ages with `pd.cut(bins=[0, 4, ...])`,
   which excludes the lower edge, so the 5 samples recorded at exactly
   age 0 fall out of the 0-4 group. Adding `include_lowest=True` fixes it.
