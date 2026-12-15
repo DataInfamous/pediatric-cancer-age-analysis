@@ -4,6 +4,17 @@ Exploratory data analysis of pediatric cancer diagnosis patterns using data from
 
 ---
 
+## Headline finding
+
+Among 3,970 PeCan patients with a recorded age at diagnosis, embryonal
+tumors cluster sharply in early childhood: 91.9% of retinoblastoma,
+79.3% of neuroblastoma, and 72.2% of Wilms tumor cases were diagnosed
+by age 4. Osteosarcoma stands apart, with a median diagnosis age of
+13.1, consistent with the adolescent growth spurt. These are
+distributions within a research cohort, not population incidence.
+
+---
+
 ## Overview
 
 This project explores **age-related incidence patterns of pediatric cancer subtypes** using data from the Pediatric Cancer Knowledgebase (PeCan). The goal is to visualize how different cancers emerge across developmental stages from infancy through adolescence.
@@ -82,17 +93,20 @@ The analysis reveals clear developmental patterns in pediatric cancers.
 
 ### Early Infancy
 
-- Neuroblastoma
-- Retinoblastoma
+- Neuroblastoma (median age at diagnosis 2.0)
+- Retinoblastoma (median 1.8)
+- Wilms Tumor (median 2.9)
 
-These cancers frequently occur in infants and toddlers.
+These cancers are diagnosed mostly in infants and toddlers.
 
 ### Early Childhood
 
-- Wilms Tumor
 - Acute Lymphoblastic Leukemia (ALL)
 
-These cancers peak between ages 3 and 6.
+B-ALL timing depends on the molecular subtype. Hyperdiploid and
+ETV6::RUNX1 B-ALL center near age 4, and KMT2A-rearranged B-ALL is
+mostly an infant leukemia (median 0.7). DUX4-rearranged B-ALL is the
+exception, with a median diagnosis age of 13.2.
 
 ### Childhood Brain Tumors
 
@@ -176,6 +190,23 @@ The visualizations were created using:
 - Matplotlib
 - SciPy
 - Jupyter Notebook
+
+---
+
+## Limitations
+
+- **Research cohort, not incidence.** PeCan samples come from research
+  studies, so these are age distributions within the cohort, not
+  population incidence rates.
+- **Missing ages.** The export holds 11,648 samples from 9,871 patients,
+  but only 3,970 patients have a recorded age at diagnosis. Patients
+  without an age are excluded.
+- **Samples vs patients.** The headline numbers count each patient once.
+  The notebook heatmaps count samples, so a patient with several samples
+  is counted more than once and the heatmap percentages differ slightly.
+- **Age 0 cases.** The notebook bins ages with `pd.cut(bins=[0, 4, ...])`,
+  which excludes the lower edge, so the 5 samples recorded at exactly
+  age 0 fall out of the 0-4 group. Adding `include_lowest=True` fixes it.
 
 ---
 

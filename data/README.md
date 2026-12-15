@@ -13,7 +13,17 @@ https://pecan.stjude.cloud
 
 ## File
 
-PeCan_sample_info_20260312.xlsx
+PeCan_sample_info_20260312.xlsx (exported March 12, 2026)
+
+The data file is not included in this repository. PeCan data belongs to
+St. Jude Children's Research Hospital and is provided for research use
+under the St. Jude Cloud terms. To reproduce the analysis:
+
+1. Go to https://pecan.stjude.cloud and download the sample info export.
+2. Save it in this `data/` folder as `PeCan_sample_info_20260312.xlsx`
+   (or update the file name in the notebook).
+
+A newer export may give slightly different counts than the README.
 
 This file contains clinical metadata for pediatric tumor samples including:
 
